@@ -103,6 +103,8 @@ $("#btn-proxima").addEventListener("click", () => {
   renderCurso();
 });
 
+const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
 function renderFinal() {
   const c = curso(cursoAtual), ins = estado.inscritos[cursoAtual];
   const liberado = ins.concluidas.length === c.aulas.length;
@@ -111,8 +113,8 @@ function renderFinal() {
   $("#quiz-info").textContent = `Nota mínima para aprovação: ${NOTA_MINIMA}%.` +
     (ins.nota !== null ? ` Sua melhor nota: ${ins.nota}%.` : "");
   $("#quiz-form").innerHTML = c.quiz.map((q, i) => `
-    <fieldset class="pergunta" data-q="${i}"><legend>${i + 1}. ${q.p}</legend>
-      ${q.o.map((o, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("")}
+    <fieldset class="pergunta" data-q="${i}"><legend>${i + 1}. ${esc(q.p)}</legend>
+      ${q.o.map((o, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join("")}
     </fieldset>`).join("");
   $("#quiz-resultado").innerHTML = "";
   if (estado.certificados[cursoAtual]) mostrarBotaoCertificado();
